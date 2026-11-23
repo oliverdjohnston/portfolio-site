@@ -55,7 +55,7 @@ export async function getRecentGame(): Promise<Game | null> {
 
     return {
       name: mostRecent.name,
-      image: `https://media.steampowered.com/steamcommunity/public/images/apps/${mostRecent.appid}/${mostRecent.img_icon_url}.jpg`,
+      image: `https://shared.fastly.steamstatic.com/community_assets/images/apps/${mostRecent.appid}/${mostRecent.img_icon_url}.jpg`,
     };
   } catch (error) {
     console.error('Error fetching current game:', error);

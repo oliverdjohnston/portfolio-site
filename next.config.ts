@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'media.steampowered.com',
+        hostname: 'shared.fastly.steamstatic.com',
       },
       {
         protocol: 'https',
