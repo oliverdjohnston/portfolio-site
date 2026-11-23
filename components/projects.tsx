@@ -76,7 +76,7 @@ export function Projects() {
                         alt=""
                         fill
                         sizes="(min-width: 768px) 336px, 100vw"
-                        className="object-cover transition-[scale] duration-500 ease-out group-hover:scale-[1.04]"
+                        className="object-cover transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
                       />
                     </div>
                   </div>

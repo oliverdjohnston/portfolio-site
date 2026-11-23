@@ -15,7 +15,6 @@ html {
 body {
   font-family: var(--font-supreme), sans-serif;
   letter-spacing: var(--tracking-normal);
-  scroll-behavior: smooth;
 }
 
 body[data-scroll-locked] {
@@ -193,10 +192,12 @@ body[data-scroll-locked] {
   }
 }
 
-/* hidden until the GSAP intro timeline takes over */
+/* hidden until the GSAP intro timeline takes over; Intro skips the timeline under reduced motion */
 [data-intro],
 [data-intro-dock] {
-  opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+  }
 }
 
 @keyframes icon-in {
@@ -209,7 +210,9 @@ body[data-scroll-locked] {
 }
 
 .animate-icon-in {
-  animation: icon-in 300ms var(--ease-out);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: icon-in 300ms var(--ease-out);
+  }
 }
 
 @keyframes equalize {
@@ -224,7 +227,9 @@ body[data-scroll-locked] {
 
 .equalizer-bar {
   transform-origin: bottom;
-  animation: equalize 900ms ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: equalize 900ms ease-in-out infinite;
+  }
 }
 
 @keyframes dialog-in {
@@ -242,12 +247,14 @@ body[data-scroll-locked] {
   }
 }
 
-.dialog-content[data-state='open'] {
-  animation: dialog-in 280ms var(--ease-out);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-content[data-state='open'] {
+    animation: dialog-in 280ms var(--ease-out);
+  }
 
-.dialog-content[data-state='closed'] {
-  animation: dialog-out 150ms var(--ease-out);
+  .dialog-content[data-state='closed'] {
+    animation: dialog-out 150ms var(--ease-out);
+  }
 }
 
 @keyframes rise-in {
@@ -258,6 +265,52 @@ body[data-scroll-locked] {
 }
 
 .stagger-in > * {
-  animation: rise-in 400ms var(--ease-out) both;
-  animation-delay: calc((sibling-index() - 1) * 30ms);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise-in 400ms var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .stagger-in > * {
+      animation-delay: calc((sibling-index() - 1) * 30ms);
+    }
+  }
+
+  /* fallback for browsers without sibling-index(); longest stagger list is 12 skills */
+  @supports not (animation-delay: calc(sibling-index() * 1ms)) {
+    .stagger-in > :nth-child(2) {
+      animation-delay: 30ms;
+    }
+    .stagger-in > :nth-child(3) {
+      animation-delay: 60ms;
+    }
+    .stagger-in > :nth-child(4) {
+      animation-delay: 90ms;
+    }
+    .stagger-in > :nth-child(5) {
+      animation-delay: 120ms;
+    }
+    .stagger-in > :nth-child(6) {
+      animation-delay: 150ms;
+    }
+    .stagger-in > :nth-child(7) {
+      animation-delay: 180ms;
+    }
+    .stagger-in > :nth-child(8) {
+      animation-delay: 210ms;
+    }
+    .stagger-in > :nth-child(9) {
+      animation-delay: 240ms;
+    }
+    .stagger-in > :nth-child(10) {
+      animation-delay: 270ms;
+    }
+    .stagger-in > :nth-child(11) {
+      animation-delay: 300ms;
+    }
+    .stagger-in > :nth-child(12) {
+      animation-delay: 330ms;
+    }
+  }
 }

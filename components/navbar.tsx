@@ -45,7 +45,7 @@ export function Navbar() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-4">
-      <div className="bg-background/60 dark:bg-background/80 pointer-events-none fixed inset-x-0 bottom-0 h-16 to-transparent backdrop-blur-2xl [-webkit-mask-image:linear-gradient(to_top,black,transparent)]" />
+      <div className="bg-background/60 dark:bg-background/80 pointer-events-none fixed inset-x-0 bottom-0 h-16 [mask-image:linear-gradient(to_top,black,transparent)] backdrop-blur-2xl [-webkit-mask-image:linear-gradient(to_top,black,transparent)]" />
 
       <TooltipProvider>
         <nav

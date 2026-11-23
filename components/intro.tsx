@@ -4,6 +4,8 @@ import { gsap, useGSAP } from '@/lib/gsap';
 
 export function Intro() {
   useGSAP(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     gsap
       .timeline({ defaults: { ease: 'ui-out', duration: 0.7 } })
       .fromTo(
