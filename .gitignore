@@ -47,3 +47,5 @@ next-env.d.ts
 .fallow
 .agents
 .claude
+# playwright-cli session logs
+.playwright-cli/
