@@ -1,3 +1,7 @@
+import bmitchellJoinery from '@/public/images/projects/bmitchell-joinery-home.jpg';
+import familyShare from '@/public/images/projects/family-share.png';
+import trumpTracker from '@/public/images/projects/trump-tracker-home.png';
+
 import { Icons } from '@/components/icons';
 
 export const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'http://localhost:3000';
@@ -211,7 +215,7 @@ export const projectsData = [
         href: 'https://bmitchelljoinery.co.uk/',
       },
     ],
-    image: '/images/projects/bmitchell-joinery-home.jpg',
+    image: bmitchellJoinery,
   },
 
   {
@@ -254,7 +258,7 @@ export const projectsData = [
         href: 'https://trumptracker.cc/',
       },
     ],
-    image: '/images/projects/trump-tracker-home.png',
+    image: trumpTracker,
   },
 
   {
@@ -275,7 +279,7 @@ export const projectsData = [
     ],
     technologies: ['php', 'laravel', 'react', 'inertia', 'typescript', 'tailwind', 'mysql', 'javascript'],
     links: [],
-    image: '/images/projects/family-share.png',
+    image: familyShare,
   },
 ] as const;
 

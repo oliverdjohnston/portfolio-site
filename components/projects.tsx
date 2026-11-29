@@ -90,15 +90,12 @@ export function Projects() {
                 </DialogHeader>
                 <div className="stagger-in space-y-6">
                   {project.image && (
-                    <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        sizes="(min-width: 768px) 720px, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      sizes="(min-width: 768px) 720px, 100vw"
+                      className="h-auto w-full rounded-lg"
+                    />
                   )}
 
                   {project.detailedDescription && (
