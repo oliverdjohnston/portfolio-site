@@ -2,8 +2,10 @@ import { FaAmazon, FaCloud, FaCode, FaEnvelope, FaGithub, FaLinkedin, FaRedo } f
 import { FaArrowUpRightFromSquare, FaHouse } from 'react-icons/fa6';
 import { RiOpenaiFill } from 'react-icons/ri';
 import {
+  SiAstro,
   SiBitbucket,
   SiClaude,
+  SiCloudflare,
   SiCss,
   SiDocker,
   SiFastapi,
@@ -24,8 +26,10 @@ import {
   SiPython,
   SiReact,
   SiRedis,
+  SiRust,
   SiSentry,
   SiShadcnui,
+  SiStripe,
   SiSupabase,
   SiTailwindcss,
   SiTypescript,
@@ -74,4 +78,8 @@ export const Icons = {
   copilot: SiGithubcopilot,
   supabase: SiSupabase,
   opencode: FaCode,
+  astro: SiAstro,
+  cloudflare: SiCloudflare,
+  rust: SiRust,
+  stripe: SiStripe,
 } as const;
