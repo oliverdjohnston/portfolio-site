@@ -211,7 +211,7 @@ export const projectsData = [
         href: 'https://bmitchelljoinery.co.uk/',
       },
     ],
-    image: '/images/projects/bmitchell-joinery.jpg',
+    image: '/images/projects/bmitchell-joinery-home.jpg',
   },
 
   {
@@ -254,7 +254,7 @@ export const projectsData = [
         href: 'https://trumptracker.cc/',
       },
     ],
-    image: '/images/projects/trump-tracker-2026.png',
+    image: '/images/projects/trump-tracker-home.png',
   },
 
   {
