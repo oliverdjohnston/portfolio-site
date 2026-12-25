@@ -1,6 +1,9 @@
 import bmitchellJoinery from '@/public/images/projects/bmitchell-joinery-home.jpg';
 import familyShare from '@/public/images/projects/family-share.png';
-import trumpTracker from '@/public/images/projects/trump-tracker-home.png';
+import trumpTrackerCompany from '@/public/images/projects/trump-tracker-company.png';
+import trumpTrackerDashboard from '@/public/images/projects/trump-tracker-dashboard.png';
+import trumpTrackerHome from '@/public/images/projects/trump-tracker-home.png';
+import trumpTrackerPortfolios from '@/public/images/projects/trump-tracker-portfolios.png';
 
 import { Icons } from '@/components/icons';
 
@@ -215,28 +218,22 @@ export const projectsData = [
         href: 'https://bmitchelljoinery.co.uk/',
       },
     ],
-    image: bmitchellJoinery,
+    images: [{ src: bmitchellJoinery, label: 'Home' }],
   },
 
   {
     title: 'Trump Tracker',
     dates: '2026',
     description:
-      "Trump Tracker ingests Donald Trump's public comments from YouTube captions, Factba.se transcripts and Truth Social. It uses an LLM to detect company mentions and confirm he was the speaker, then captures Polygon.io stock prices at fixed intervals afterward to measure whether his remarks move the market.",
+      'Logs the companies Donald Trump names in speeches and Truth Social posts, then shows what each share price did next.',
     detailedDescription:
-      "I built Trump Tracker to test whether Donald Trump's public comments have any measurable relationship with stock price movement. The system ingests his remarks from three sources: YouTube live captions, Factba.se transcripts and Truth Social, then uses OpenAI models to detect company mentions and decide whether Trump actually said the relevant line or whether it came from someone else in the transcript. Each mention is scored for confidence and promotion intensity before being resolved to a US stock ticker. This turned out to be more complex than simple name matching because casual brand names are often ambiguous. To handle that, I built a multi stage resolution pipeline combining override rules, brand disambiguation and LLM fallbacks, with Polygon.io used to map a resolved name to a concrete ticker. Once a mention passes the confidence checks, the backend captures Polygon.io price snapshots at fixed event relative intervals after the comment which are: +15 minutes, +30 minutes, +1 hour, +4 hours and +1 day. Each user or admin can configure their own Discord webhook and email alerts. The platform also includes a live Next.js dashboard built with Tailwind, a human review queue for borderline matches the system isn't fully confident in and a separate pipeline that tracks the stock portfolios of Trump and his cabinet officials using public OGE financial disclosures. The most challenging part was making mention detection reliable, especially with messy YouTube captions and cases where transcript text had to be attributed to the correct speaker. I also had to handle market hours, weekends and Polygon.io boundaries so that price snapshots aligned to when the comment was actually made rather than when the system happened to process it. The backend started out in Python with FastAPI and RQ workers, spread across five containers. I later rewrote all of it in Rust with Axum, sqlx and Tokio, so the API, job queues and scheduler now run from one binary. It's much quicker and uses far less memory, which means the backend, Postgres and Redis all fit on a $6 a month DigitalOcean droplet. I moved the database off Supabase onto the same server as part of the switch, and Supabase now only handles sign-in. This project made me much more comfortable with Rust, Redis, PostgreSQL, Next.js, TypeScript, Docker and using LLMs as one stage of a larger data pipeline rather than just as a chatbot.",
+      "I wanted to know whether a stock moves when Trump talks about it. Trump Tracker reads his Truth Social posts, YouTube captions and Factba.se transcripts, uses OpenAI models to pick out the companies he names, and follows each share price from then on. So far there's almost no link between what he says and the later price. The hard part was getting the mentions right. Captions are messy, other people are often talking, and a brand name doesn't always point to an obvious stock, so anything the system isn't sure about goes to a review queue. The backend started out in Python and I later rewrote it in Rust. It now shares a $6 a month server with Postgres and Redis.",
     keyFeatures: [
-      'LLM powered company mention detection from YouTube captions, Factba.se transcripts and Truth Social',
-      'Speaker attribution to reduce false positives from messy transcript data',
-      'Confidence and promotion-intensity scoring for each detected mention',
-      'Multi stage name to ticker resolution with override rules and brand disambiguation',
-      'Event-relative stock price tracking at +15m, +30m, +1h, +4h and +1d intervals',
-      'Per user Discord webhook and email alerting with deduplication',
-      'Live dashboard streaming mentions, prices and queue status over a WebSocket',
-      'Human review queue for borderline confidence mentions',
-      'Cabinet portfolio tracking from public OGE financial disclosures',
-      'Stripe-backed Supporter tier for instant alerts',
-      'Rust backend (Axum, sqlx, Tokio) running as a single binary on a $6 a month VPS',
+      'Checks it was Trump speaking before a mention counts',
+      'A page for each company, with the days Trump named it marked on the price chart',
+      'Trades by Trump and his officials, taken from public ethics filings',
+      'Discord and email alerts for paying supporters',
+      'New mentions appear live over a WebSocket',
     ],
     technologies: [
       'nextjs',
@@ -258,7 +255,12 @@ export const projectsData = [
         href: 'https://trumptracker.cc/',
       },
     ],
-    image: trumpTracker,
+    images: [
+      { src: trumpTrackerHome, label: 'Home' },
+      { src: trumpTrackerDashboard, label: 'Dashboard' },
+      { src: trumpTrackerCompany, label: 'Company' },
+      { src: trumpTrackerPortfolios, label: 'Portfolios' },
+    ],
   },
 
   {
@@ -279,7 +281,7 @@ export const projectsData = [
     ],
     technologies: ['php', 'laravel', 'react', 'inertia', 'typescript', 'tailwind', 'mysql', 'javascript'],
     links: [],
-    image: familyShare,
+    images: [{ src: familyShare, label: 'Dashboard' }],
   },
 ] as const;
 

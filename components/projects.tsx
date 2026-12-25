@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { badgeConfig, projectsData } from '@/data/data';
 import { cn } from '@/lib/utils';
 
+import { ProjectSlider } from '@/components/project-slider';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -72,11 +73,11 @@ export function Projects() {
                     </div>
                     <div className="relative hidden aspect-square w-full overflow-hidden md:block md:w-1/2">
                       <Image
-                        src={project.image}
+                        src={project.images[0].src}
                         alt=""
                         fill
                         sizes="(min-width: 768px) 336px, 100vw"
-                        className="object-cover transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                        className="object-cover object-left transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
                       />
                     </div>
                   </div>
@@ -89,10 +90,12 @@ export function Projects() {
                   <DialogDescription>{project.dates}</DialogDescription>
                 </DialogHeader>
                 <div className="stagger-in space-y-6">
-                  {project.image && (
+                  {project.images.length > 1 ? (
+                    <ProjectSlider title={project.title} images={project.images} />
+                  ) : (
                     <Image
-                      src={project.image}
-                      alt={project.title}
+                      src={project.images[0].src}
+                      alt={`${project.title} ${project.images[0].label} page`}
                       sizes="(min-width: 768px) 720px, 100vw"
                       className="h-auto w-full rounded-lg"
                     />
